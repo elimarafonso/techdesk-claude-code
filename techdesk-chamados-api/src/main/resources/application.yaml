@@ -1,0 +1,19 @@
+# 📁 techdesk-chamados-api/src/main/resources/application.yml
+spring:
+  application:
+    name: techdesk-chamados-api
+  config:
+    import: optional:file:../.env[.properties]
+  datasource:
+    url: jdbc:mysql://localhost:3307/techdesk_chamados
+    username: root
+    password: ${TECHDESK_DB_SENHA}
+  jpa:
+    hibernate:
+      ddl-auto: update   # Hibernate cria/atualiza as tabelas automaticamente a partir das @Entity
+    show-sql: true        # mostra o SQL gerado no console — essencial para aprender e depurar
+server:
+  port: 8080
+jwt:
+  secret: ${TECHDESK_JWT_SECRET}
+  expiration-minutes: 60
