@@ -66,7 +66,7 @@ public class CategoriaController {
 
 	@PatchMapping("/{id}")
 	public ResponseEntity<CategoriaResponseDTO> atualizaCategoria(@PathVariable Long id,
-			@RequestBody CategoriaPatchRequestDto categoria) {
+			@RequestBody @Valid CategoriaPatchRequestDto categoria) {
 		CategoriaResponseDTO newCategoria = service.atualiza(id, categoria);
 		return ResponseEntity.status(HttpStatus.CREATED).body(newCategoria);
 	}

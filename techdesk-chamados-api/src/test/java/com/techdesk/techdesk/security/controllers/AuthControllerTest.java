@@ -74,6 +74,45 @@ class AuthControllerTest {
 				.andExpect(jsonPath("$.token").isNotEmpty());
 	}
 
+	@Test
+	@DisplayName("Deve responder 409 quando o login já está cadastrado")
+	void deveResponder409QuandoLoginJaCadastrado() throws Exception {
+		fazerCadastro(LOGIN, "outra-senha")
+				.andExpect(status().isConflict())
+				.andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON))
+				.andExpect(jsonPath("$.status").value(409))
+				.andExpect(jsonPath("$.detail").value("Já existe um usuário com o login: maria"));
+	}
+
+	@Test
+	@DisplayName("Deve responder 400 com o nome do campo quando o login passa de 100 caracteres")
+	void deveResponder400QuandoLoginLongo() throws Exception {
+		fazerCadastro("a".repeat(101), SENHA)
+				.andExpect(status().isBadRequest())
+				.andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON))
+				.andExpect(jsonPath("$.status").value(400))
+				.andExpect(jsonPath("$.detail").value("login: deve ter no máximo 100 caracteres"));
+	}
+
+	@Test
+	@DisplayName("Deve responder 400 quando a senha passa de 72 bytes, mesmo com menos de 72 caracteres")
+	void deveResponder400QuandoSenhaLonga() throws Exception {
+		// "ã" ocupa 2 bytes em UTF-8: 37 caracteres, 74 bytes.
+		fazerCadastro("joao", "ã".repeat(37))
+				.andExpect(status().isBadRequest())
+				.andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON))
+				.andExpect(jsonPath("$.status").value(400))
+				.andExpect(jsonPath("$.detail").value("senha: deve ter no máximo 72 bytes"));
+	}
+
+	private ResultActions fazerCadastro(String login, String senha) throws Exception {
+		return mockMvc.perform(post("/api/auth/register")
+				.contentType(MediaType.APPLICATION_JSON)
+				.content("""
+						{"login": "%s", "senha": "%s"}
+						""".formatted(login, senha)));
+	}
+
 	private String corpoDoLoginRecusado(String login, String senha) throws Exception {
 		return fazerLogin(login, senha)
 				.andExpect(status().isUnauthorized())

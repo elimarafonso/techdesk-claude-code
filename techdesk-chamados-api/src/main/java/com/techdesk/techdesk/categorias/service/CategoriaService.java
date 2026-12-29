@@ -86,8 +86,14 @@ public class CategoriaService {
 	public CategoriaResponseDTO atualiza(Long id, CategoriaPatchRequestDto categoriaNew) {
 		Categoria categoriaOld = categoriaRepository.findById(id)
 				.orElseThrow(() -> new CategoriaNaoEncontradaException(id));
-		if (categoriaNew.nome() != null)
+		if (categoriaNew.nome() != null) {
+			categoriaRepository.findByNome(categoriaNew.nome())
+					.filter(categoria -> !categoria.getId().equals(id))
+					.ifPresent(categoria -> {
+						throw new CategoriaJaExisteException(categoriaNew.nome());
+					});
 			categoriaOld.setNome(categoriaNew.nome());
+		}
 		categoriaRepository.save(categoriaOld);
 		return toCategoryDto(categoriaOld);
 	}
