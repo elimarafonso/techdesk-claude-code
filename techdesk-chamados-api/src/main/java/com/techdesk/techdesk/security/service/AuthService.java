@@ -1,5 +1,7 @@
 package com.techdesk.techdesk.security.service;
 
+import java.nio.charset.StandardCharsets;
+
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -12,11 +14,16 @@ import com.techdesk.techdesk.usuarios.dto.RegisterRequest;
 import com.techdesk.techdesk.usuarios.dto.UserResponse;
 import com.techdesk.techdesk.usuarios.entity.UserRole;
 import com.techdesk.techdesk.usuarios.entity.Usuario;
+import com.techdesk.techdesk.usuarios.exception.LoginJaCadastradoException;
+import com.techdesk.techdesk.usuarios.exception.SenhaMuitoLongaException;
 import com.techdesk.techdesk.usuarios.repository.UsuarioRepository;
 
 
 @Service
 public class AuthService {
+
+	// O BCrypt recusa senhas maiores. O limite é em bytes: letras acentuadas ocupam 2.
+	private static final int SENHA_MAXIMO_BYTES = 72;
 
 	private final AuthenticationManager authenticationManager;
 	private final UsuarioRepository userRepository;
@@ -46,7 +53,10 @@ public class AuthService {
 
 	public UserResponse register(RegisterRequest request) {
 		if (userRepository.existsByLogin(request.login())) {
-			throw new IllegalArgumentException("Login já cadastrado");
+			throw new LoginJaCadastradoException(request.login());
+		}
+		if (request.senha().getBytes(StandardCharsets.UTF_8).length > SENHA_MAXIMO_BYTES) {
+			throw new SenhaMuitoLongaException(SENHA_MAXIMO_BYTES);
 		}
 
 		String encryptedPassword = passwordEncoder.encode(request.senha());

@@ -21,6 +21,7 @@ import com.techdesk.techdesk.chamados.entity.StatusChamado;
 import com.techdesk.techdesk.chamados.service.ChamadoService;
 
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
 
 @RestController
 @RequestMapping("/api/chamado")
@@ -40,7 +41,7 @@ public class ChamadoController {
 	}
 
 	@PostMapping("/lote")
-	public ResponseEntity<List<ChamadoResponseDTO>> criarEmLote(@RequestBody List<ChamadoRequestDTO> dto) throws Throwable {
+	public ResponseEntity<List<ChamadoResponseDTO>> criarEmLote(@RequestBody @Valid List<@NotNull ChamadoRequestDTO> dto) throws Throwable {
 		List<ChamadoResponseDTO> criado = service.criarEmLote(dto);
 		return ResponseEntity.status(HttpStatus.CREATED).body(criado); // 201 Created
 	}
@@ -64,7 +65,7 @@ public class ChamadoController {
 
 	@PatchMapping("/{id}")
 	public ResponseEntity<ChamadoResponseDTO> atualizaChamado(@PathVariable Long id,
-			@RequestBody ChamadoPatchRequestDto chamadoNew) throws Throwable {
+			@RequestBody @Valid ChamadoPatchRequestDto chamadoNew) throws Throwable {
 
 		ChamadoResponseDTO newChamado = service.atualizaChamado(id, chamadoNew);
 		
