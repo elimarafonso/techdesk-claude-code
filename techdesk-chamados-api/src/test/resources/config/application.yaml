@@ -1,0 +1,11 @@
+# Só para testes. Sobrepõe o application.yaml principal: banco em memória, sem Docker.
+spring:
+  datasource:
+    url: jdbc:h2:mem:techdesk;MODE=MySQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+jwt:
+  secret: segredo-apenas-para-testes
