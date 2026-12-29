@@ -6,6 +6,7 @@ import java.util.stream.Collectors;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -81,6 +82,18 @@ public class GlobalExceptionHandler {
 
 		problem.setTitle("Status Invalido.");
 		problem.setDetail(ex.getMessage());
+
+		return problem;
+	}
+
+	// Mensagem fixa: não pode revelar se o erro foi no login ou na senha.
+	@ExceptionHandler(BadCredentialsException.class)
+	public ProblemDetail credenciaisInvalidas(BadCredentialsException ex) {
+
+		ProblemDetail problem = ProblemDetail.forStatus(HttpStatus.UNAUTHORIZED);
+
+		problem.setTitle("Credenciais inválidas");
+		problem.setDetail("Login ou senha inválidos.");
 
 		return problem;
 	}
