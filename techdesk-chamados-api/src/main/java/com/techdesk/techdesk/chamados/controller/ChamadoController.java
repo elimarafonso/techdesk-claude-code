@@ -48,7 +48,7 @@ public class ChamadoController {
 	
 	
 	@GetMapping
-	public ResponseEntity<List<ChamadoResponseDTO>> listar() throws Throwable {
+	public ResponseEntity<List<ChamadoResponseDTO>> listar() {
 		return ResponseEntity.ok(service.listarTodos()); // 200 OK
 	}
 
