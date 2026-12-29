@@ -86,7 +86,9 @@ public class GlobalExceptionHandler {
 
 		problem.setTitle("Categoria não encontrada");
 		problem.setDetail(ex.getMessage());
-		problem.setProperty("categoriaId", ex.getId());
+		if (ex.getId() != null) {
+			problem.setProperty("categoriaId", ex.getId());
+		}
 
 		return problem;
 	}

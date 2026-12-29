@@ -130,6 +130,27 @@ class ChamadoControllerTest {
 	}
 
 	@Test
+	@DisplayName("Deve responder 404 com o id do chamado quando o PATCH recebe chamado inexistente")
+	void deveResponder404ComIdQuandoPatchRecebeChamadoInexistente() throws Exception {
+		enviarJson(patch("/api/chamado/{id}", 999999), """
+				{"titulo": "Novo título"}
+				""")
+				.andExpect(status().isNotFound())
+				.andExpect(jsonPath("$.detail").value("Chamado não encontrada com id: 999999"));
+	}
+
+	@Test
+	@DisplayName("Deve responder 404 com o nome da categoria quando o PATCH recebe categoria inexistente")
+	void deveResponder404ComNomeQuandoPatchRecebeCategoriaInexistente() throws Exception {
+		enviarJson(patch("/api/chamado/{id}", chamadoId), """
+				{"categoriaNome": "Impressoras"}
+				""")
+				.andExpect(status().isNotFound())
+				.andExpect(jsonPath("$.detail").value("Categoria não encontrada com nome: Impressoras"))
+				.andExpect(jsonPath("$.categoriaId").doesNotExist());
+	}
+
+	@Test
 	@DisplayName("Deve responder 400 com posição e campo, sem salvar nada, quando um item do lote é longo demais")
 	void deveResponder400QuandoItemDoLoteLongo() throws Exception {
 		long antes = chamadoRepository.count();
