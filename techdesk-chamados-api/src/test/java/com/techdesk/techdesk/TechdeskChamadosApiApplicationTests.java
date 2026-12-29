@@ -1,4 +1,4 @@
-package com.techdesk.techdesk_chamados_api;
+package com.techdesk.techdesk;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
