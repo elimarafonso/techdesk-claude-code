@@ -113,7 +113,7 @@ public class ChamadoService {
 	public ChamadoResponseDTO atualizaChamado(Long id, ChamadoPatchRequestDto chamadoNew) throws Throwable {
 
 		Chamado chamadoOld = chamadoRepository.findById(id)
-				.orElseThrow(() -> new ChamadoNaoEncontradoException("chamado nao encontrado"));
+				.orElseThrow(() -> new ChamadoNaoEncontradoException(id.toString()));
 
 		if (chamadoNew.titulo() != null)
 			chamadoOld.setTitulo(chamadoNew.titulo());
@@ -131,7 +131,7 @@ public class ChamadoService {
 		}
 		if (chamadoNew.categoriaNome() != null) {
 			Categoria categoria = categoriaRepository.findByNome(chamadoNew.categoriaNome())
-					.orElseThrow(() -> new CategoriaNaoEncontradaException(id));
+					.orElseThrow(() -> new CategoriaNaoEncontradaException(chamadoNew.categoriaNome()));
 			chamadoOld.setCategoria(categoria);
 		}
 

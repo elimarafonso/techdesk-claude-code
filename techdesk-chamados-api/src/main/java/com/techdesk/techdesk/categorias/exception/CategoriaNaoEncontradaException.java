@@ -10,6 +10,12 @@ public class CategoriaNaoEncontradaException extends RuntimeException {
 	        this.id =id;
 	}
 
+	// Busca por nome: não há id para informar.
+	public CategoriaNaoEncontradaException(String nome) {
+		super("Categoria não encontrada com nome: " + nome);
+		this.id = null;
+	}
+
 	public Long getId() {
 		return id;
 	}
