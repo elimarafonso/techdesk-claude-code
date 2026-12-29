@@ -71,16 +71,8 @@ public class ChamadoService {
 		return saveAll.stream().map(chamado -> toResponseDTO(chamado)).toList();
 	}
 
-	public List<ChamadoResponseDTO> listarTodos() throws Throwable {
-		return chamadoRepository.findAll().stream().map(t -> {
-			try {
-				return toResponseDTO(t);
-			} catch (Throwable e) {
-				// TODO Auto-generated catch block
-				new ChamadoNaoEncontradoException(e.getMessage());
-			}
-			return null;
-		}).toList();
+	public List<ChamadoResponseDTO> listarTodos() {
+		return chamadoRepository.findAll().stream().map(ChamadoService::toResponseDTO).toList();
 	}
 
 	public ChamadoResponseDTO buscarPorId(Long id) throws Throwable {
@@ -107,7 +99,7 @@ public class ChamadoService {
 		chamadoRepository.deleteById(id);
 	}
 
-	// Método auxiliar privado: converte Entity em DTO — mantém essa conversão
+	// Metodo auxiliar privado: converte Entity em DTO — mantém essa conversão
 	// num único lugar, em vez de espalhar pelo Controller.
 
 	public ChamadoResponseDTO atualizaChamado(Long id, ChamadoPatchRequestDto chamadoNew) throws Throwable {
@@ -138,13 +130,16 @@ public class ChamadoService {
 		return toResponseDTO(chamadoRepository.save(chamadoOld));
 	}
 
+
 	public static ChamadoResponseDTO toResponseDTO(Chamado c) {
+		// categoria_id aceita nulo no banco
+		String categoriaNome = c.getCategoria() == null ? null : c.getCategoria().getNome();
 		return new ChamadoResponseDTO(c.getId(), c.getTitulo(), c.getDescricao(), c.getStatusChamado(),
-				c.getCategoria().getNome(), c.getDataAbertura());
+				categoriaNome, c.getDataAbertura());
 	}
+
 
 	public void deletarEmLote(List<Long> ids) {
 		chamadoRepository.deleteAllById(ids);
 	}
-
 }
