@@ -99,7 +99,7 @@ public class ChamadoService {
 		chamadoRepository.deleteById(id);
 	}
 
-	// Método auxiliar privado: converte Entity em DTO — mantém essa conversão
+	// Metodo auxiliar privado: converte Entity em DTO — mantém essa conversão
 	// num único lugar, em vez de espalhar pelo Controller.
 
 	public ChamadoResponseDTO atualizaChamado(Long id, ChamadoPatchRequestDto chamadoNew) throws Throwable {
@@ -130,6 +130,7 @@ public class ChamadoService {
 		return toResponseDTO(chamadoRepository.save(chamadoOld));
 	}
 
+
 	public static ChamadoResponseDTO toResponseDTO(Chamado c) {
 		// categoria_id aceita nulo no banco
 		String categoriaNome = c.getCategoria() == null ? null : c.getCategoria().getNome();
@@ -137,8 +138,8 @@ public class ChamadoService {
 				categoriaNome, c.getDataAbertura());
 	}
 
+
 	public void deletarEmLote(List<Long> ids) {
 		chamadoRepository.deleteAllById(ids);
 	}
-
 }
