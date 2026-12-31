@@ -10,7 +10,7 @@ O código fica em `techdesk-chamados-api/`. Rode os comandos a partir dessa past
 - API: `.\mvnw.cmd spring-boot:run` (porta 8080)
 
 ## Arquitetura
-- Um pacote por domínio em `com.techdesk.techdesk`: `chamados`, `categorias`, `usuarios`, `security`.
+- Um pacote por domínio em `com.techdesk.techdesk`: `chamados`, `categorias`, `usuarios`, `security`, `status`.
 - Controller recebe HTTP, service tem a regra, repository acessa o banco.
 - A API recebe e devolve records DTO. Entidade JPA não sai do service.
 

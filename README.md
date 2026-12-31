@@ -57,7 +57,7 @@ A API responde em `http://localhost:8080`. No Linux e no macOS, use `./mvnw` no 
 
 ## Autenticação
 
-Só o cadastro e o login são públicos. As outras rotas exigem um token, que vale 60 minutos.
+Só o cadastro, o login e o status da API são públicos. As outras rotas exigem um token, que vale 60 minutos.
 
 **1. Cadastre um usuário:** `POST /api/auth/register`
 
@@ -124,7 +124,13 @@ Para abrir um chamado, a categoria precisa existir:
 
 | Método | Rota | Descrição |
 |---|---|---|
-| GET | `/api/status` | Confirma que a API está no ar (exige token) |
+| GET | `/api/status` | Confirma que a API está no ar (não exige token) |
+
+```json
+{ "status": "UP", "aplicacao": "techdesk-chamados-api" }
+```
+
+A resposta indica só que a API está no ar. Ela não verifica o banco.
 
 ## Testes
 
@@ -147,6 +153,7 @@ techdesk-claude-code/
         ├── categorias/
         ├── chamados/
         ├── usuarios/
+        ├── status/            # verificação de que a API está no ar
         ├── tecnicos/
         ├── security/          # login, JWT e regras de acesso
         └── exception/         # tratamento global de erros
